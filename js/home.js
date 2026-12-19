@@ -229,7 +229,7 @@
 
   function mapCard(m) {
     const gate = WMEntitlements.can("open-map", { id: m.id });
-    const a = el("a", "card"); a.href = gate.allowed ? m.href : WMAuth.pricingUrl();
+    const a = el("a", "card"); a.href = gate.allowed ? m.href + (m.href.indexOf("?") < 0 ? "?from=home" : "") : WMAuth.pricingUrl();
     const img = el("img"); img.src = m.img; img.alt = ""; img.loading = "lazy";
     const t = el("div"); t.append(el("div", "t", m.title), el("div", "d", m.when), el("div", "b", m.blurb));
     a.append(img, t); return a;

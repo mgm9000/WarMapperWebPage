@@ -24,7 +24,11 @@ To publish: Settings, Pages, deploy from the `main` branch, root folder. The pla
 | --- | --- |
 | `index.html`, `js/home.js` | The home page: map, timeline, the tour, the panel that opens on a click |
 | `js/shell.js` | The header and navigation shared by every page. **Edit the menu here.** |
-| `about.html`, `search.html`, `institutions.html`, `publishers.html` | Blank pages for the four menu items |
+| `about.html`, `search.html` | Blank pages (menu items) |
+| `students.html`, `wars.html`, `war.html`, `js/library.js`, `data/wars-campaigns.json` | The For Students and Wars and Campaigns pages (two or three picture tiles each) and a page for one war. Add a war or a map by editing the JSON file only. |
+| `readers.html` | For Readers: "Coming soon" |
+| `preview/book-storyline/` | Unlisted test page: one book's maps in the order of its story (see below) |
+| `js/analytics.js` | Visits, pages, maps opened and time on a map (see "Analytics" below) |
 | `login.html`, `account.html`, `pricing.html` | Reserved for accounts; blank |
 | `js/auth.js` | Accounts seam. Nobody is signed in. A real provider replaces the inside of this file only. |
 | `js/entitlements.js` | What a visitor may do. Everyone is "free" and everything is allowed. Called when a map card is built (the gating hook). |
@@ -72,3 +76,15 @@ The site is plain files with no build step, so it can move to another host by co
 ## Not built yet
 
 Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap"; making this the public landing page; the domain war-mapper.com.
+
+## Analytics (added 19 Dec 2026)
+
+`js/analytics.js` (loaded by `js/shell.js` on every page) records: a page view for every page, "Map opened" (which map, and from where), "Map time" (seconds a map was on screen, and how many of those had activity, sent when the tab is hidden or closed), "Link click" (tile and map links) and "Book step" on the unlisted book test page. No cookies, no personal data, no third-party script; Do Not Track is honoured. The map player in the WarMapper repo carries an identical copy (`app/analytics.js`) so that time on a map is measured on the map's own page. **Keep the two copies identical.**
+
+**One thing to do before it records anything:** create the site in the analytics service (Plausible: plausible.io, Add a site, domain `war-mapper.com`), or switch `CONFIG.provider` in `js/analytics.js` to `"umami"` and fill in its id and address. Until then events are dropped.
+
+Checking it: open any page with `?wm_debug=1` and look in the browser console, or type `WM_ANALYTICS_LOG` there. Leave your own visits out: open any page once with `?wm_notrack=1` (`?wm_notrack=0` turns it back on).
+
+## Unlisted preview pages
+
+`preview/book-storyline/` is a test page for a book's maps in the order of its story. It is not in the menu and carries a no-index tag, but the repository is public, so **anyone with the address can open it**. For a page that is really private, put it behind a login on the host (Cloudflare Access, for example) when the site moves. To test a real book, edit `preview/book-storyline/book.json` (title, author, one step per story beat with its map id and book reference).

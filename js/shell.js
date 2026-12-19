@@ -4,11 +4,17 @@
     ["About WarMapper", "about.html"],
     ["Search a WarMap", "search.html"],
     ["For Students", "students.html"],
-    ["For institutions", "institutions.html"],
-    ["For publishers", "publishers.html"],
+    ["For Readers", "readers.html"],
+    ["Wars and Campaigns", "wars.html"],
   ];
   const BYLINE = "A military history map study guide for service members. Follow the wars of every age, then watch the battles unfold.";
   const here = location.pathname.split("/").pop() || "index.html";
+  /* Analytics (js/analytics.js) loads from here so that no page has to remember it. */
+  try {
+    const me = document.currentScript, a = document.createElement("script");
+    a.src = (me && me.src ? me.src.replace(/shell\.js(\?.*)?$/, "") : "js/") + "analytics.js"; a.async = true;
+    document.head.append(a);
+  } catch (e) {}
   const host = document.getElementById("shell-header");
   if (!host) return;
   const header = document.createElement("header");
