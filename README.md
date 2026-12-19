@@ -75,13 +75,13 @@ The site is plain files with no build step, so it can move to another host by co
 
 ## Not built yet
 
-Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap"; making this the public landing page; the domain war-mapper.com.
+Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap"; making this the public landing page; the domain www.war-mapper.com.
 
 ## Analytics (added 19 Dec 2026)
 
 `js/analytics.js` (loaded by `js/shell.js` on every page) records: a page view for every page, "Map opened" (which map, and from where), "Map time" (seconds a map was on screen, and how many of those had activity, sent when the tab is hidden or closed), "Link click" (tile and map links) and "Book step" on the unlisted book test page. No cookies, no personal data, no third-party script; Do Not Track is honoured. The map player in the WarMapper repo carries an identical copy (`app/analytics.js`) so that time on a map is measured on the map's own page. **Keep the two copies identical.**
 
-**One thing to do before it records anything:** create the site in the analytics service (Plausible: plausible.io, Add a site, domain `war-mapper.com`), or switch `CONFIG.provider` in `js/analytics.js` to `"umami"` and fill in its id and address. Until then events are dropped.
+**One thing to do before it records anything:** create the site in the analytics service (Plausible: plausible.io, Add a site, domain `www.war-mapper.com`), or switch `CONFIG.provider` in `js/analytics.js` to `"umami"` and fill in its id and address. Until then events are dropped.
 
 Checking it: open any page with `?wm_debug=1` and look in the browser console, or type `WM_ANALYTICS_LOG` there. Leave your own visits out: open any page once with `?wm_notrack=1` (`?wm_notrack=0` turns it back on).
 

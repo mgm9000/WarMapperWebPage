@@ -9,7 +9,7 @@
    Keep the two copies identical; only CONFIG below ever needs editing.
 
    TURNING IT ON (one time): create the site in the analytics service and put its name in CONFIG below.
-     Plausible: sign up at plausible.io, "Add a site", domain war-mapper.com. Nothing else to change.
+     Plausible: sign up at plausible.io, "Add a site", domain www.war-mapper.com. Nothing else to change.
      Umami: set provider to "umami", websiteId to the id Umami shows, and endpoint to your Umami address + /api/send.
    Until then every event is dropped silently, and nothing is stored anywhere.
 
@@ -20,7 +20,7 @@
   "use strict";
   var CONFIG = {
     provider: "plausible",                       /* "plausible" | "umami" | "none" */
-    plausibleDomain: "war-mapper.com",           /* the site name registered in Plausible */
+    plausibleDomain: "www.war-mapper.com",       /* the site name registered in Plausible (the production address) */
     plausibleEndpoint: "https://plausible.io/api/event",
     umamiWebsiteId: "",
     umamiEndpoint: "",                           /* e.g. https://cloud.umami.is/api/send */
