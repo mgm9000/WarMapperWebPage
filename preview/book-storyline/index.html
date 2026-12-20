@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>Book storyline test · WarMapper (unlisted)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+  html,body{height:100%}
+  body{display:flex;flex-direction:column}
+  .pv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:#0b1018}
+  .pv b.tag{padding:3px 10px;border-radius:999px;background:var(--brass);color:#161006;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .pv span{font-size:13px;color:var(--soft)}
+  .pv a{margin-left:auto;font-size:13px}
+  .bk{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr}
+  .rail{border-right:1px solid var(--line);overflow:auto;padding:18px 16px 24px;background:var(--bg2)}
+  .rail h1{font:700 22px/1.2 var(--head);margin:0 0 4px}
+  .rail .by{margin:0 0 10px;color:var(--soft);font-size:13px}
+  .rail .about{margin:0 0 16px;font-size:12.5px;color:var(--soft);border-left:3px solid var(--brass);padding-left:10px}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{margin:0 0 6px}
+  ol.steps button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;align-items:flex-start}
+  ol.steps button:hover{border-color:rgba(210,162,74,.6)}
+  ol.steps button:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+  ol.steps button[aria-current=step]{border-color:var(--brass);background:rgba(210,162,74,.12)}
+  ol.steps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:600 13px var(--body);color:var(--soft)}
+  ol.steps [aria-current=step] .n{background:var(--brass);color:#161006;border-color:var(--brass)}
+  ol.steps .t{font:600 15px/1.25 var(--head)}
+  ol.steps .r{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+  .vw{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .vw .bar2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .vw .bar2 .pos{font:600 15px var(--head);margin-right:auto}
+  .vw iframe{flex:1;min-height:0;width:100%;border:0;background:#e9edf2}
+  @media(max-width:860px){.bk{grid-template-columns:1fr;grid-template-rows:auto 1fr}.rail{border-right:0;border-bottom:1px solid var(--line);max-height:34vh}}
+</style>
+</head><body>
+<div class="pv"><b class="tag">Preview</b><span>Unlisted test page. It is not linked from the site and search engines are asked to skip it, but anyone who has the address can open it.</span><a href="../../index.html">WarMapper home</a></div>
+<div class="bk">
+  <aside class="rail" aria-label="The book, in story order">
+    <h1 id="bt"></h1><p class="by" id="ba"></p><p class="about" id="bab"></p>
+    <ol class="steps" id="steps"></ol>
+  </aside>
+  <section class="vw" aria-label="Map viewer">
+    <div class="bar2">
+      <span class="pos" id="pos" aria-live="polite"></span>
+      <button class="btn" id="prev">&larr; Previous</button>
+      <button class="btn pri" id="next">Next &rarr;</button>
+      <a class="btn" id="tab" target="_blank" rel="noopener">Open in its own tab</a>
+    </div>
+    <iframe id="frame" title="Map for this step of the book" allow="fullscreen" referrerpolicy="origin"></iframe>
+  </section>
+</div>
+<script src="../../js/analytics.js"></script>
+<script>
+(function () {
+  var BOOK, cur = 1;
+  function $(i) { return document.getElementById(i); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  fetch("book.json").then(function (r) { return r.json(); }).then(function (b) {
+    BOOK = b;
+    $("bt").textContent = b.title; $("ba").textContent = "by " + b.author; $("bab").textContent = b.about;
+    document.title = b.title + " \u00b7 WarMapper (unlisted)";
+    b.steps.forEach(function (s, i) {
+      var li = el("li"), btn = el("button"); btn.type = "button";
+      var t = el("span", "t", s.beat), r = el("span", "r", s.ref ? "Book: " + s.ref : "Book reference: not filled in");
+      var box = el("span"); box.append(t, r);
+      btn.append(el("span", "n", String(i + 1)), box);
+      btn.addEventListener("click", function () { go(i + 1, true); });
+      li.append(btn); $("steps").append(li);
+    });
+    var m = /step=(\d+)/.exec(location.hash); go(m ? +m[1] : 1, false);
+  }).catch(function () { $("bt").textContent = "The book file could not be loaded."; });
+
+  function go(n, user) {
+    var N = BOOK.steps.length; n = Math.max(1, Math.min(N, n)); cur = n;
+    var s = BOOK.steps[n - 1], src = BOOK.base + s.map + "/?from=" + BOOK.id;
+    $("frame").src = src; $("tab").href = src;
+    $("pos").textContent = "Step " + n + " of " + N + ": " + s.beat;
+    $("prev").disabled = n === 1; $("next").disabled = n === N;
+    Array.prototype.forEach.call($("steps").querySelectorAll("button"), function (b, i) { if (i === n - 1) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    history.replaceState(null, "", "#step=" + n);
+    if (window.WMAnalytics) WMAnalytics.track("Book step", { book: BOOK.id, step: n, map: s.map, by: user ? "click" : "load" });
+  }
+  $("prev").addEventListener("click", function () { go(cur - 1, true); });
+  $("next").addEventListener("click", function () { go(cur + 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input,textarea,iframe")) return;
+    if (e.key === "ArrowRight") go(cur + 1, true); else if (e.key === "ArrowLeft") go(cur - 1, true);
+  });
+})();
+</script>
+</body></html>

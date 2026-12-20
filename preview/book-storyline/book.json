@@ -1,0 +1,21 @@
+{
+ "id": "book-test",
+ "fixture": true,
+ "title": "Test book: the Second Punic War in story order",
+ "author": "Placeholder",
+ "about": "This is a stand-in. It uses WarMapper's own order for the Second Punic War (Chapter 2 of the Punic Wars packet), not a real book's chapters. To test a real book, replace the steps below with that book's story beats in reading order, and fill in each step's ref (chapter and pages). Nothing else changes.",
+ "base": "https://mgm9000.github.io/WarMapper/playbacks/",
+ "steps": [
+  { "map": "pw2-hannibal-march", "beat": "Hannibal's march, 221 to 218 BCE", "ref": "" },
+  { "map": "trebia", "beat": "Battle of the Trebia, December 218 BCE", "ref": "" },
+  { "map": "trasimene", "beat": "Battle of Lake Trasimene, 217 BCE", "ref": "" },
+  { "map": "pw2-spain-217", "beat": "Spain, 217 BCE: the Ebro and the road to Saguntum", "ref": "" },
+  { "map": "pw2-italy-217-216", "beat": "Italy, 217 to 216 BCE: Fabius and the road to Cannae", "ref": "" },
+  { "map": "cannae", "beat": "Battle of Cannae, 2 August 216 BCE", "ref": "" },
+  { "map": "pw2-the-long-war", "beat": "The long war, 216 to 211 BCE", "ref": "" },
+  { "map": "pw2-spain-and-italy", "beat": "Spain and Italy, 211 to 207 BCE", "ref": "" },
+  { "map": "metaurus", "beat": "Battle of the Metaurus, 22 June 207 BCE", "ref": "" },
+  { "map": "pw2-africa", "beat": "Spain and Africa, 206 to 202 BCE", "ref": "" },
+  { "map": "zama", "beat": "Battle of Zama, 202 BCE", "ref": "" }
+ ]
+}

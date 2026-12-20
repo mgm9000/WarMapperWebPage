@@ -1,0 +1,171 @@
+{
+ "base": "https://mgm9000.github.io/WarMapper/",
+ "wars": [
+  {
+   "id": "american-revolution",
+   "title": "The American Revolution, 1775–1783",
+   "dates": "1775–1783",
+   "image": "assets/south-carolina.jpg",
+   "alt": "Map of South Carolina in 1780 with American and British clashes marked",
+   "status": "live",
+   "blurb": "Two sets of maps: Washington's night march on Trenton, and the fight for South Carolina that ended at Guilford Courthouse.",
+   "groups": [
+    {
+     "title": "Trenton",
+     "note": "One battle map.",
+     "maps": [
+      {
+       "id": "trenton",
+       "title": "First Battle of Trenton",
+       "when": "25–26 December 1776",
+       "blurb": "The night crossing, the march and the fight in the town.",
+       "img": "assets/trenton.jpg"
+      }
+     ]
+    },
+    {
+     "title": "The South Carolina Campaign, 1775–1781",
+     "note": "Read in order. Each map ends with a Next button that opens the one after it.",
+     "image": "assets/south-carolina.jpg",
+     "maps": [
+      {
+       "id": "sc-orientation",
+       "title": "South Carolina, 1775 to the eve of Cowpens",
+       "when": "1775–January 1781",
+       "blurb": "Start here: how the war came to the Carolinas.",
+       "start": true
+      },
+      {
+       "id": "cowpens",
+       "title": "Battle of Cowpens",
+       "when": "17 January 1781"
+      },
+      {
+       "id": "greene-carolina-campaign",
+       "title": "Greene’s campaign in the Carolinas",
+       "when": "17 January–15 March 1781"
+      },
+      {
+       "id": "guilford-courthouse",
+       "title": "Battle of Guilford Courthouse",
+       "when": "15 March 1781"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-civil-war",
+   "title": "US Civil War, 1861–1865",
+   "dates": "1861–1865",
+   "image": "",
+   "art": "georgia",
+   "alt": "Schematic map of Georgia with a marching route to the coast",
+   "status": "soon",
+   "blurb": "Coming soon.",
+   "groups": []
+  },
+  {
+   "id": "punic-wars",
+   "title": "The Punic Wars, 264–146 BCE",
+   "dates": "264–146 BCE",
+   "image": "assets/punic-wars.jpg",
+   "alt": "Map of southern Italy in 216 BCE with Hannibal and the Roman army marked",
+   "status": "live",
+   "blurb": "Rome and Carthage in three wars, told on maps. Each chapter is read in order and each section ends with a summary and a Next button.",
+   "groups": [
+    {
+     "title": "The whole packet",
+     "note": "All three chapters, with the bibliography and the index of ancient and modern place names.",
+     "maps": [
+      {
+       "course": "punic-wars",
+       "title": "Open the Punic Wars map packet",
+       "when": "264–146 BCE",
+       "blurb": "Twenty maps in three chapters.",
+       "start": true
+      }
+     ]
+    },
+    {
+     "title": "Or start a chapter",
+     "maps": [
+      {
+       "id": "pw1-sicily",
+       "title": "Chapter 1: the First Punic War",
+       "when": "264–241 BCE",
+       "blurb": "Sicily, the first Roman fleets, Africa and the Aegates Islands."
+      },
+      {
+       "id": "pw2-hannibal-march",
+       "title": "Chapter 2: the Second Punic War",
+       "when": "218–201 BCE",
+       "blurb": "Hannibal’s march, Trebia, Lake Trasimene, Cannae, the Metaurus and Zama."
+      },
+      {
+       "id": "pw3-war-declared",
+       "title": "Chapter 3: the Third Punic War",
+       "when": "149–146 BCE",
+       "blurb": "War declared, and the siege of Carthage."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-war-1",
+   "title": "World War 1, 1914–1918",
+   "dates": "1914–1918",
+   "image": "assets/ypres-map.jpg",
+   "alt": "Corps and divisions drawn on a map of the Ypres salient",
+   "status": "live",
+   "blurb": "One battle map so far.",
+   "groups": [
+    {
+     "title": "The Western Front, 1914",
+     "maps": [
+      {
+       "id": "ypres",
+       "title": "First Ypres",
+       "when": "18 October–22 November 1914",
+       "blurb": "The fight for the Ypres salient, corps and divisions by the day.",
+       "img": "assets/ypres.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "philippine-war",
+   "title": "Philippine War, 1899–1903",
+   "dates": "1899–1903",
+   "image": "assets/manila-map.jpg",
+   "alt": "American and Filipino forces drawn on a map of Manila in 1899",
+   "status": "live",
+   "blurb": "The first year of the war on Luzon. Both maps are data pilots.",
+   "groups": [
+    {
+     "title": "Luzon, 1899",
+     "maps": [
+      {
+       "id": "manila",
+       "title": "Manila",
+       "when": "4–5 February 1899",
+       "blurb": "The first battle of the war. Data pilot.",
+       "img": "assets/manila.jpg",
+       "badge": "Pilot"
+      },
+      {
+       "id": "luzon1899",
+       "title": "Luzon, 1899",
+       "when": "4 February–15 December 1899",
+       "blurb": "The war in central and northern Luzon. Data pilot.",
+       "img": "assets/luzon1899.jpg",
+       "badge": "Pilot"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
