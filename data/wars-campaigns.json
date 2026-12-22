@@ -23,32 +23,17 @@
       }
      ]
     },
-    {
-     "title": "The South Carolina Campaign, 1775–1781",
-     "note": "Read in order. Each map ends with a Next button that opens the one after it.",
+       {
+     "title": "Greene's southern campaign, 1780 to 1781",
+     "note": "Follow Major General Nathanael Greene's campaign through the Carolinas.",
      "image": "assets/south-carolina.jpg",
      "maps": [
       {
-       "id": "sc-orientation",
-       "title": "South Carolina, 1775 to the eve of Cowpens",
-       "when": "1775–January 1781",
-       "blurb": "Start here: how the war came to the Carolinas.",
+       "course": "hist-340",
+       "title": "Greene's southern campaign, 1780 to 1781",
+       "when": "1780–9 September 1781",
+       "blurb": "Opens the list of the five maps.",
        "start": true
-      },
-      {
-       "id": "cowpens",
-       "title": "Battle of Cowpens",
-       "when": "17 January 1781"
-      },
-      {
-       "id": "greene-carolina-campaign",
-       "title": "Greene’s campaign in the Carolinas",
-       "when": "17 January–15 March 1781"
-      },
-      {
-       "id": "guilford-courthouse",
-       "title": "Battle of Guilford Courthouse",
-       "when": "15 March 1781"
       }
      ]
     }
