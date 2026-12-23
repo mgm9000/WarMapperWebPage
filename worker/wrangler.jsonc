@@ -1,0 +1,13 @@
+{
+  // Mirrors what is deployed on Cloudflare (account of morgan@starfishient.io).
+  "name": "war-mapper-contact",
+  "main": "index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "send_email": [{ "name": "EMAIL", "destination_address": "info@war-mapper.com" }],
+  "routes": [
+    { "pattern": "war-mapper.com/api/contact", "zone_name": "war-mapper.com" },
+    { "pattern": "www.war-mapper.com/api/contact", "zone_name": "war-mapper.com" }
+  ]
+  // Secret (set on Cloudflare, never in this file): TURNSTILE_SECRET
+}

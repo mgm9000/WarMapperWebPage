@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · WarMapper</title>
+<meta name="description" content="Contact WarMapper: request a battle map, use WarMapper in a class, or connect it to a book.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css?v=20261223">
+</head><body>
+<div class="aboutbg" aria-hidden="true"></div>
+<div id="shell-header"></div>
+<main class="contact">
+  <h1>Contact</h1>
+  <p class="lede">Request a battle map, bring WarMapper into a class, or connect it to a book. Fields marked <span class="req" style="color:var(--brass2)">*</span> are required.</p>
+
+  <form id="cform" class="cform" method="post" action="/api/contact" novalidate>
+    <label for="c-name">Name</label>
+    <input id="c-name" name="name" type="text" autocomplete="name" maxlength="100">
+
+    <label for="c-email">Email <span class="req" aria-hidden="true">*</span></label>
+    <input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-required="true">
+
+    <label for="c-subject">Subject</label>
+    <select id="c-subject" name="subject">
+      <option value="Request a battle map">Request a battle map</option>
+      <option value="Incorporate into a class">Incorporate into a class</option>
+      <option value="Integrate with Book">Integrate with Book</option>
+      <option value="Other">Other (write your own subject)</option>
+    </select>
+
+    <div id="c-other-wrap" hidden>
+      <label for="c-other">Your subject <span class="req" aria-hidden="true">*</span></label>
+      <input id="c-other" name="subject_other" type="text" maxlength="120">
+    </div>
+
+    <label for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="c-message" name="message" maxlength="5000" required aria-required="true"></textarea>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div id="c-turnstile"></div>
+
+    <button class="contactbtn" type="submit" id="c-send">Send message</button>
+    <p class="note">Your message goes to info@war-mapper.com. WarMapper uses your name and email only to reply, and does not store the message on the website.</p>
+    <div id="c-status" class="cstatus" role="status" aria-live="polite"></div>
+  </form>
+</main>
+<script src="js/auth.js"></script><script src="js/entitlements.js"></script><script src="js/shell.js"></script>
+<script src="js/contact.js"></script>
+</body></html>
