@@ -37,6 +37,13 @@
   const slot = document.createElement("div");
   slot.id = "account-slot"; /* reserved: filled by js/auth.js (log in / account) */
   nav.append(slot);
+  const contact = document.createElement("div");
+  contact.id = "contact-slot";
+  const ca = document.createElement("a");
+  ca.href = "contact.html"; ca.textContent = "Contact";
+  if (here === "contact.html") ca.setAttribute("aria-current", "page");
+  contact.append(ca);
+  nav.append(contact);
   burger.addEventListener("click", () => {
     const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o));
   });
