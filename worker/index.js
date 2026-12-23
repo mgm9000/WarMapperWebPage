@@ -1,6 +1,10 @@
 /* war-mapper-contact: receives the Contact form at /api/contact and emails it to info@war-mapper.com.
    Deployed on Cloudflare Workers. Copy kept here so it is backed up in git. */
-const RECIPIENT = "info@war-mapper.com";
+/* Where the mail goes is the Worker variable RECIPIENT (set on Cloudflare, not stored in this public repo).
+   On the Free plan Cloudflare only delivers to a verified destination address, so this is the verified inbox that
+   info@war-mapper.com forwards to. The fallback below is only used if the variable is missing. */
+const FALLBACK_RECIPIENT = "info@war-mapper.com";
+const PUBLIC_ADDRESS = "info@war-mapper.com";
 const SUBJECTS = ["Request a battle map", "Incorporate into a class", "Integrate with Book", "Other"];
 
 const THANKS = `<!doctype html>
@@ -70,14 +74,16 @@ export default {
 
     try {
       await env.EMAIL.send({
-        to: RECIPIENT,
+        to: env.RECIPIENT || FALLBACK_RECIPIENT,
         from: "forms@war-mapper.com",
         replyTo: email,
         subject: "WarMapper contact: " + subject + " (" + (name || email) + ")",
         text: "Subject: " + subject + "\nFrom: " + (name || "(no name)") + " <" + email + ">\n\n" + message,
       });
     } catch (err) {
-      return new Response("Sorry, your message could not be sent. Please email " + RECIPIENT + " directly.", { status: 502 });
+      const code = err && err.code ? " (code " + String(err.code).slice(0, 40) + ")" : "";
+      console.error("send failed", err && err.code, err && err.message);
+      return new Response("Sorry, your message could not be sent" + code + ". Please email " + PUBLIC_ADDRESS + " directly.", { status: 502 });
     }
 
     return new Response(THANKS, { headers: { "content-type": "text/html; charset=utf-8" } });
