@@ -2,7 +2,7 @@
    Works without this script too (the form posts normally). */
 (function () {
   /* Cloudflare Turnstile site key (public). Leave empty until the widget exists; the Worker then relies on the hidden spam trap alone. */
-  const TURNSTILE_SITE_KEY = "";
+  const TURNSTILE_SITE_KEY = "0x4AAAAAAG-q0JWo9AbIreRO"; /* public site key, widget "WarMapper contact form"; the secret lives on the Worker */
 
   const form = document.getElementById("cform"); if (!form) return;
   const subject = document.getElementById("c-subject"), wrap = document.getElementById("c-other-wrap"), other = document.getElementById("c-other");
