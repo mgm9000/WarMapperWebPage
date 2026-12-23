@@ -4,7 +4,8 @@
   "main": "index.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": false,
-  "send_email": [{ "name": "EMAIL", "destination_address": "info@war-mapper.com" }],
+  "send_email": [{ "name": "EMAIL" }],
+  // Variable set on Cloudflare (not here, the repo is public): RECIPIENT = the verified inbox behind info@war-mapper.com
   "routes": [
     { "pattern": "war-mapper.com/api/contact", "zone_name": "war-mapper.com" },
     { "pattern": "www.war-mapper.com/api/contact", "zone_name": "war-mapper.com" }
