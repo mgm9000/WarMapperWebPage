@@ -8,7 +8,7 @@
    "image": "assets/south-carolina.jpg",
    "alt": "Map of South Carolina in 1780 with American and British clashes marked",
    "status": "live",
-   "blurb": "Washington's night march and the Battle of Trenton; and, the fight for South Carolina in 1781.",
+   "blurb": "The Battle of Trenton, 1776; and, the fight for South Carolina in 1781.",
    "groups": [
     {
      "title": "Trenton",
@@ -104,7 +104,7 @@
    "image": "assets/ypres-map.jpg",
    "alt": "Corps and divisions drawn on a map of the Ypres salient",
    "status": "live",
-   "blurb": "One battle map so far.",
+   "blurb": "",
    "groups": [
     {
      "title": "The Western Front, 1914",
@@ -127,7 +127,7 @@
    "image": "assets/manila-map.jpg",
    "alt": "American and Filipino forces drawn on a map of Manila in 1899",
    "status": "live",
-   "blurb": "The first year of the war on Luzon. Both maps are data pilots.",
+   "blurb": "The first year of the war: Luzon.",
    "groups": [
     {
      "title": "Luzon, 1899",
