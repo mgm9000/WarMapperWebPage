@@ -39,6 +39,8 @@
 
   function mapHref(d, m, war) {
     var q = "?from=war-" + war.id;
+    // "path": a map that opens at its own address, such as the first view of a chapter. from= goes before any #.
+    if (m.path) { var at = m.path.split("#"); return d.base + at[0] + (at[0].indexOf("?") < 0 ? q : "&" + q.slice(1)) + (at[1] ? "#" + at[1] : ""); }
     return d.base + (m.course ? "courses/" + m.course + "/" : "playbacks/" + m.id + "/") + q;
   }
   function warPage() {

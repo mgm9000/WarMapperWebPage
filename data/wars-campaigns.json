@@ -12,13 +12,14 @@
    "groups": [
     {
      "title": "Trenton",
-     "note": "One battle map.",
+     "note": "Four views, read in order.",
      "maps": [
       {
        "id": "trenton",
-       "title": "First Battle of Trenton",
-       "when": "25–26 December 1776",
-       "blurb": "The night crossing, the march and the fight in the town.",
+       "title": "The Trenton campaign, 1776 to 1777",
+       "when": "November 1776 to January 1777",
+       "blurb": "Four views: the situation, the two plans, the battle and what followed.",
+       "path": "playbacks/trenton-lead-up-1776/?chapter=trenton-campaign#vw=1",
        "img": "assets/trenton.jpg"
       }
      ]
