@@ -20,7 +20,7 @@
        "when": "November 1776 to January 1777",
        "blurb": "Four views: the situation, the two plans, the battle and what followed.",
        "path": "playbacks/trenton-lead-up-1776/?chapter=trenton-campaign#vw=1",
-       "img": "assets/trenton.jpg"
+       "start": true
       }
      ]
     },

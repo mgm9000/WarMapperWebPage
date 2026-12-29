@@ -2,7 +2,7 @@
 (function () {
   const NAV = [
     ["About WarMapper", "about.html"],
-    ["Search a WarMap", "search.html"],
+    /* "Search a WarMap" (search.html) is off the menu until there are enough maps to search (Morgan, 28 Dec 2026). Add it back here. */
     ["For Students", "students.html"],
     ["For Readers", "readers.html"],
     ["Wars and Campaigns", "wars.html"],

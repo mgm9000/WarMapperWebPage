@@ -74,7 +74,7 @@
           host.append(a);
         });
       });
-      host.append(el("p", "note", "Maps open on their own pages. Draft: nothing here has been checked by a historian."));
+      host.append(el("p", "note", "Maps open on their own pages."));
     }).catch(function () { host.append(el("p", null, "The maps could not be loaded. Please try again.")); });
   }
   window.WMLibrary = { tiles: tiles, warPage: warPage };
