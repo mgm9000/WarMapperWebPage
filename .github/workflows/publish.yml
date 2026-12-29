@@ -1,0 +1,85 @@
+# The Publish button. It puts the website and the finished maps into one folder and sends it to Cloudflare.
+#   preview (the default): a test address, https://preview.war-mapper.pages.dev (open to anyone who has it). www.war-mapper.com does not change.
+#   live: www.war-mapper.com.
+# It needs one secret, CLOUDFLARE_API_TOKEN (Settings, Secrets and variables, Actions). See README.md, "Publishing".
+name: Publish
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'live' && 'Publish LIVE' || 'Publish preview' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'preview = test address only. live = www.war-mapper.com'
+        type: choice
+        options: [preview, live]
+        default: preview
+      maps_branch:
+        description: 'Maps branch to build from (leave as main; live accepts only main)'
+        type: string
+        default: main
+  pull_request:   # every website change also gets a preview; a pull request can never publish live
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publish-${{ github.event_name == 'workflow_dispatch' && inputs.target || 'preview' }}
+  cancel-in-progress: false
+
+env:
+  TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'preview' }}
+  MAPS_BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.maps_branch || 'main' }}
+
+jobs:
+  publish:
+    # a pull request from someone else's copy of the repository is given no secret and builds nothing
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Live is published from main only
+        if: env.TARGET == 'live'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ] || [ "$MAPS_BRANCH" != "main" ]; then
+            echo "::error::Live publishes main only. Choose 'main' under 'Use workflow from' and leave the maps branch as main."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          path: website
+
+      - uses: actions/checkout@v4
+        with:
+          repository: mgm9000/WarMapper
+          ref: ${{ env.MAPS_BRANCH }}
+          path: maps
+
+      - name: Check the website's links against the maps being published
+        run: |
+          python3 website/tools/sync_catalog.py maps
+          python3 website/tools/check_links.py
+
+      - name: Put the public copy together
+        run: python3 website/tools/build_public.py --maps maps --out "$RUNNER_TEMP/public"
+
+      - name: List what changes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 website/tools/publish_summary.py --out "$RUNNER_TEMP/public" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Send it to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 95b1440448d8c24b5b49ae154532a4f6   # not a secret: it shows on every Cloudflare check
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::The secret CLOUDFLARE_API_TOKEN is not set. See README.md, Publishing."
+            exit 1
+          fi
+          # Cloudflare treats the branch name "main" as the live site and any other name as a test address
+          if [ "$TARGET" = "live" ]; then branch=main; address=https://www.war-mapper.com; else branch=preview; address=https://preview.war-mapper.pages.dev; fi
+          cd "$RUNNER_TEMP"
+          npx --yes wrangler@4.177.0 pages deploy public --project-name=war-mapper --branch="$branch" --commit-dirty=true
+          printf '\n## Sent to %s\n\n%s\n' "$TARGET" "$address" >> "$GITHUB_STEP_SUMMARY"
