@@ -38,14 +38,62 @@ To publish: Settings, Pages, deploy from the `main` branch, root folder. The pla
 | `data/land.json` | Coastline under the borders |
 | `vendor/` | MapLibre GL JS (BSD-3-Clause) |
 | `assets/` | Preview pictures of the playbacks, copied from the WarMapper repository |
-| `tools/` | Scripts that make the data files |
+| `tools/` | Scripts that make the data files, copy the catalog and check the links |
+| `data/catalog.json` | A copy of the maps repository's list of every map and its status. No page reads it |
+| `.github/workflows/check-links.yml` | Runs the link check on GitHub |
 
 The tour has 47 stops (`STOPS` in `js/home.js`). Each stop shows the nearest border snapshot and says which year that is.
+
+## Changing words, and the link check
+
+### Which file holds which words
+
+| What you want to change | File | Watch out for |
+| --- | --- | --- |
+| Map cards on the home page: title, dates, blurb, picture | `data/maps.json` | |
+| For Students and Wars and Campaigns: the war tiles, and each war's page (headings, notes, map titles and blurbs, grouping) | `data/wars-campaigns.json` | |
+| Which tiles those two pages show, and their headings | `students.html`, `wars.html` | |
+| Wars named on the home page's timeline map | `tools/build_wars.py`, then run it | It writes `data/wars.json`; a hand edit to `data/wars.json` is lost the next time it runs |
+| The unlisted book test page | `preview/book-storyline/book.json` | |
+| Menu | `js/shell.js` | |
+| Words on a map itself, or on a course page | Not in this repository: see `docs/page-index.md` in the maps repository | |
+
+`data/catalog.json` is the list of every map and its status. It is a copy from the maps repository: **do not edit it by hand.**
+
+### The check
+
+Every pull request and every change to `main` runs `tools/check_links.py` on GitHub ("check links"). To run it yourself: `python3 tools/check_links.py`.
+
+**Green tick:** every map, course and chapter link leads to something the catalog has, and every single map linked is `final`.
+
+**Red cross:** something is wrong with a link. Open the run and read the lines that start with `FAIL`: each names the file, the entry and the fault. The usual causes:
+
+- **There is no map "..." in the catalog.** A spelling mistake in the map's name, or a new map and the copy of the catalog is old (see below).
+- **The map is retired, draft or preview.** Point the link at a final map, or take the entry out.
+- **The file is not valid JSON.** A comma or quotation mark is missing or extra, at or just above the line named.
+
+**A red cross warns; it does not stop anything.** A change saved straight to `main` is published even when the check is red, so fix it promptly. To see the result before readers do, choose "Create a new branch for this commit and start a pull request" when you save on GitHub.
+
+A list headed "Final pages that nothing on the website leads to" is information, not a fault. A course or chapter link counts as leading to its pages; the unlisted book test page does not count. A line starting `Note` means a linked course or chapter also holds a page that is not final.
+
+The check does not read the text of titles and blurbs, and it does not check pictures.
+
+### When to run the sync
+
+The check only knows what is in `data/catalog.json`. Run the sync **after a map is added, retired or renamed, or its status changes**, in the maps repository (after that change is merged there):
+
+```
+python3 tools/sync_catalog.py
+python3 tools/check_links.py
+```
+
+Then commit `data/catalog.json`. Until you do, the website's check still believes the old list, so it can pass a link to a map that has since been retired. If the maps repository becomes private, give the sync the folder of your copy of it: `python3 tools/sync_catalog.py ../WarMapper`.
 
 ## Add a war or a playback
 
 - A war: add a row to `tools/build_wars.py` and run `python3 tools/build_wars.py`. Give it the stop (the century it appears in), where, how big the highlight is, a page to check it against, and optionally the ids of WarMapper maps.
 - A playback on the map: add it to `data/maps.json` (id, title, dates, position, link, picture), and add its id to the war it belongs to.
+- A map that is new in the maps repository: run the sync first (above), or the check will not know it.
 
 ## Rebuild the border data
 

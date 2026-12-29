@@ -1,0 +1,17 @@
+# Runs tools/check_links.py, so that a hand edit made on GitHub is checked too. It publishes nothing.
+name: check links
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_links.py
