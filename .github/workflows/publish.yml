@@ -1,5 +1,5 @@
 # The Publish button. It puts the website and the finished maps into one folder and sends it to Cloudflare.
-#   preview (the default): a private-to-look-at test address, https://preview.war-mapper.pages.dev . Readers see nothing.
+#   preview (the default): a test address, https://preview.war-mapper.pages.dev (open to anyone who has it). www.war-mapper.com does not change.
 #   live: www.war-mapper.com.
 # It needs one secret, CLOUDFLARE_API_TOKEN (Settings, Secrets and variables, Actions). See README.md, "Publishing".
 name: Publish
