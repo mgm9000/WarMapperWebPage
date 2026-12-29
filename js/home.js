@@ -268,7 +268,7 @@
       if (!p.n) el0.append(el("p", null, "The data for this period does not name this region."));
       if (p.s && p.s !== p.n) el0.append(el("p", null, "Subject to: " + p.s + "."));
       if (p.o && p.o !== p.n && p.o !== p.s) el0.append(el("p", null, "Part of: " + p.o + "."));
-      el0.append(el("p", null, "Map data year: " + snapLabel(year) + ". Border " + (p.b === 3 ? "set by international law." : p.b === 2 ? "moderately precise." : "approximate.") + " Draft, unreviewed."));
+      el0.append(el("p", null, "Map data year: " + snapLabel(year) + ". Border " + (p.b === 3 ? "set by international law." : p.b === 2 ? "moderately precise." : "approximate.")));
       el0.append(el("h3", null, "WarMapper maps here"));
       here.forEach((m) => el0.append(mapCard(m)));
       el0.append(soonCard(here.length ? "More battles in this region are planned." : "No WarMap covers this region yet."));
