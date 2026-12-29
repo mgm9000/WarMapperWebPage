@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 then open http://localhost:8000/ . (Opening `index.html` directly does not work: the browser blocks the data files.)
 
-To publish: Settings, Pages, deploy from the `main` branch, root folder. The playback links point at https://mgm9000.github.io/WarMapper/playbacks/ and work once Pages is on for that repository.
+GitHub Pages serves the draft copy of the website. To publish to readers, see "Publishing" below.
 
 ## How it is put together
 
@@ -72,7 +72,7 @@ Every pull request and every change to `main` runs `tools/check_links.py` on Git
 - **The map is retired, draft or preview.** Point the link at a final map, or take the entry out.
 - **The file is not valid JSON.** A comma or quotation mark is missing or extra, at or just above the line named.
 
-**A red cross warns; it does not stop anything.** A change saved straight to `main` is published even when the check is red, so fix it promptly. To see the result before readers do, choose "Create a new branch for this commit and start a pull request" when you save on GitHub.
+**A red cross warns; it does not stop anything.** A change saved straight to `main` reaches the draft copy even when the check is red, so fix it promptly; Publish refuses to run while it is red. To see the result before readers do, choose "Create a new branch for this commit and start a pull request" when you save on GitHub.
 
 A list headed "Final pages that nothing on the website leads to" is information, not a fault. A course or chapter link counts as leading to its pages; the unlisted book test page does not count. A line starting `Note` means a linked course or chapter also holds a page that is not final.
 
@@ -99,31 +99,35 @@ Then commit `data/catalog.json`. Until you do, the website's check still believe
 
 `tools/build_hist.py` (needs `shapely`) shrinks the snapshots from a clone of https://github.com/aourednik/historical-basemaps . `tools/build_land.py` makes the coastline (see its header). Their output is checked in, so you only need these to change the data.
 
-## Moving hosts (GitHub Pages to Cloudflare)
+## Publishing
 
-The site is plain files with no build step, so it can move to another host by connecting this same repo. Written 27 Nov 2026; check each service's current docs before you act.
+www.war-mapper.com is served by Cloudflare (Pages project `war-mapper`). It holds the website at the top and the finished maps under `/maps/`. **It changes only when you press Publish.** (True once "automatic production branch deployments" is off in that project's settings; until then every merge to `main` still goes live by itself.)
 
-**Keep it portable while you build**
-- Plain HTML, CSS and JavaScript only. No Jekyll, and no deploy that depends on GitHub Actions.
-- Relative paths for everything (`css/site.css`, not `/css/site.css` or a full address), so it works at a domain root and under `/WarMapperWebPage/`.
-- Keep large files out of the repo (map scans, big images). Plan to put them in file storage (Cloudflare R2) and link to them.
-- Put anything that needs a server (login, subscriptions, pricing) behind its own address, not inside these files.
+### Press Publish
 
-**The move**
-1. In Cloudflare, create a new project from this repo (branch `main`). Prefer Workers with static assets; Cloudflare now points new projects there, and Pages still works. No build command; publish the repo root.
-2. Open the preview address Cloudflare gives you and click through: home page, the tour, a war, a map card, every menu page.
-3. Point the domain at the project in Cloudflare (a DNS change). Allow a short gap while it takes effect.
-4. After it works, update any links to the old address, and decide whether to turn GitHub Pages off.
+1. Open https://github.com/mgm9000/WarMapperWebPage/actions/workflows/publish.yml
+2. Click **Run workflow** (right side). Leave "Use workflow from" on `main`.
+3. Choose **preview** and click the green **Run workflow**. After a few minutes open the run: its summary says whether last night's full check passed and lists the maps added, changed and removed since the last live publish.
+4. Look at https://preview.war-mapper.pages.dev
+5. To put it live, do steps 2 and 3 again with **live**.
 
-**Check before and after**
-- `data/maps.json`: the playback links point at `https://mgm9000.github.io/WarMapper/playbacks/<id>/`. They keep working while that site stays up; change them if the playbacks move.
-- Cloudflare has a per-file size limit (about 25 MiB at last check, unverified). The biggest file here is a border snapshot in `data/hist/`, well under that.
-- `.nojekyll` is only for GitHub Pages and is harmless elsewhere. Redirects and a custom 404 page are set up differently on Cloudflare.
-- Licence: the border data under `data/hist/` comes from a GPL-3.0 project (see `NOTICE.md`). Settle that before the site is public on any host.
+A red run publishes nothing. Open it and read the line marked with the red cross: a broken website link, a course or chapter holding a map that is not final, or a missing file.
+
+### Go back to the version before
+
+In Cloudflare: **Workers & Pages**, **war-mapper**, **Deployments**. Find the earlier production deployment, click the three dots beside it and choose **Rollback to this deployment**.
+
+### What goes into the public copy
+
+`tools/build_public.py` copies only what it names: the website's pages and their files, and for each map whose status is `final` its page, pictures and terrain, with the licence files. No data tables, tools, tests, notes or catalog. Retired maps and old forwarding addresses are left out. **A new website page or folder must be added to the lists at the top of that script**, or it will not be published. The script turns the links to the draft maps on GitHub Pages into links to `/maps/`, so the website's own files keep pointing at the drafts.
+
+To try it on your own computer: `python3 tools/build_public.py --maps ../WarMapper --out /tmp/public`
+
+The button needs one secret, `CLOUDFLARE_API_TOKEN` (GitHub: Settings, Secrets and variables, Actions): a Cloudflare token with the single permission Account, Cloudflare Pages, Edit.
 
 ## Not built yet
 
-Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap"; making this the public landing page; the domain www.war-mapper.com.
+Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap".
 
 ## Analytics (added 19 Dec 2026)
 
