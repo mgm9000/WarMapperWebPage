@@ -30,6 +30,10 @@ MARKS = ".marks.json"   # the fine marks of a reconstructed map, fetched close u
 DRAFT_MAPS = "https://mgm9000.github.io/WarMapper/"
 PUBLIC_MAPS = "/maps/"
 TEXT = (".html", ".js", ".json", ".css", ".csv", ".svg", ".md", ".txt", "")
+# Every page on the draft site carries a "Draft" ribbon and a noindex tag, each between these two marks (maps repository,
+# tools/draft_mark.py). The public copy has neither: they are cut out, and publishing stops if a mark is left anywhere.
+DRAFT_MARK = "wm-draft"
+DRAFT_BLOCK = re.compile(r"<!--wm-draft-->.*?<!--/wm-draft-->", re.S)
 LIMIT_BYTES, LIMIT_FILES = 25 * 1024 * 1024, 20000   # what Cloudflare Pages accepts
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -133,6 +137,8 @@ def copy_maps(folder, maps):
 
     def take(rel, needed=True):
         folder.copy(maps, rel, "maps/" + rel, needed)
+        if rel.endswith(".html") and "maps/" + rel in folder.files:
+            strip_draft(folder.path("maps/" + rel))
 
     for rel in MAP_FILES:
         take(rel)
@@ -178,6 +184,16 @@ def copy_maps(folder, maps):
     return pages, [(x, status.get(x, "an old address that only forwards")) for x in left_out]
 
 
+def strip_draft(path):
+    """Cut the draft site's ribbon and noindex tag out of a copied page, leaving every other byte as it was."""
+    with open(path, encoding="utf-8", newline="") as f:
+        text = f.read()
+    public = DRAFT_BLOCK.sub("", text)
+    if public != text:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(public)
+
+
 def copy_site(folder, site):
     for rel in SITE_FILES:
         folder.copy(site, rel)
@@ -205,6 +221,8 @@ def check(folder):
             problems.append("%s is bigger than Cloudflare accepts (25 MB)" % rel)
         if os.path.splitext(rel)[1].lower() in TEXT and "github.io" in read(folder.path(rel)):
             problems.append("%s still holds a github.io address" % rel)
+        if os.path.splitext(rel)[1].lower() == ".html" and DRAFT_MARK in read(folder.path(rel)):
+            problems.append("%s still carries the draft site's mark" % rel)
     if len(folder.files) > LIMIT_FILES:
         problems.append("%d files is more than Cloudflare accepts" % len(folder.files))
 
