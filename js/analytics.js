@@ -44,7 +44,8 @@
   var dnt = nav.doNotTrack === "1" || w.doNotTrack === "1" || nav.msDoNotTrack === "1";
   var local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(loc.hostname) || loc.protocol === "file:";
   var debug = q.get("wm_debug") === "1";
-  var live = CONFIG.provider !== "none" && !optedOut && !dnt && (!local || CONFIG.sendFromLocal);
+  var ours = /^(www\.)?war-mapper\.com$/.test(loc.hostname);   /* only the public site is counted: not the GitHub draft, not a preview address */
+  var live = CONFIG.provider !== "none" && !optedOut && !dnt && (ours || (local && CONFIG.sendFromLocal));
   w.WM_ANALYTICS_LOG = w.WM_ANALYTICS_LOG || [];   /* every event is also kept here, so it can be checked in the browser console */
 
   /* ---------- what page and what map is this? ---------- */
@@ -80,7 +81,7 @@
   function send(name, props) {
     var rec = { name: name, props: props || {}, url: cleanUrl(), t: Date.now() };
     w.WM_ANALYTICS_LOG.push(rec);
-    if (debug) try { console.log("[wm-analytics]", name, rec.props, live ? "(sent)" : "(not sent: " + (optedOut ? "opted out" : dnt ? "Do Not Track" : local ? "local page" : "provider off") + ")"); } catch (e) {}
+    if (debug) try { console.log("[wm-analytics]", name, rec.props, live ? "(sent)" : "(not sent: " + (optedOut ? "opted out" : dnt ? "Do Not Track" : local ? "local page" : !ours ? "not war-mapper.com" : "provider off") + ")"); } catch (e) {}
     if (!live) return;
     var url, body;
     if (CONFIG.provider === "plausible") {
