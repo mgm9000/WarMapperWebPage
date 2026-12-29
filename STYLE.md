@@ -11,6 +11,11 @@ Read this before changing any page. Keep it short. When Morgan gives design feed
 | Text pages have side margins of at least 2 inches on a wide screen. | Text pages (About first) | 21 Dec 2026 |
 | Text is justified on both left and right. | Text pages (About first) | 21 Dec 2026 |
 | A subdued static map sits behind text, so it never interferes with reading. | Trial on About; Morgan to confirm for other text pages | 21 Dec 2026 |
+| No page says that nothing has been checked by a historian. | All pages, map pages too | 28 Dec 2026 |
+| "Search a WarMap" stays off the menu until there are enough maps to search; add it back then. | Menu | 28 Dec 2026 |
+| The Trenton card has no picture and looks like the Greene card. | For Students, American Revolution | 28 Dec 2026 |
+| The home map's region box carries no "Draft, unreviewed" note. The "About the map" box does not repeat that early borders are approximate. | Home page | 29 Dec 2026 |
+| Cards on the Wars and Campaigns pages keep their pictures for now. | Wars and Campaigns | 29 Dec 2026 |
 
 ## Defaults (Claude's, unconfirmed)
 - **Reading column:** about 800 px wide, which makes side margins larger than 2 inches on screens wider than about 1,200 px. Lines above about 80 characters are hard to read.
