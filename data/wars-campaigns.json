@@ -30,10 +30,11 @@
      "image": "assets/south-carolina.jpg",
      "maps": [
       {
-       "course": "us-military-history",
+       "id": "greene-lead-up-1780",
        "title": "Greene's southern campaign, 1780 to 1781",
        "when": "1780–9 September 1781",
-       "blurb": "Opens the list of the five maps.",
+       "blurb": "Five maps, read in order.",
+       "path": "playbacks/greene-lead-up-1780/?chapter=greene-southern-campaign",
        "start": true
       }
      ]
