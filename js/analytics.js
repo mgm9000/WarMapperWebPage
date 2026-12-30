@@ -143,7 +143,7 @@
     if (!a) return;
     var tile = a.closest("[data-track]"), href = a.getAttribute("href") || "";
     var label = tile ? tile.getAttribute("data-track") : null;
-    var isMap = /\/playbacks\/|\/courses\//.test(href);
+    var isMap = /\/(playbacks|for-students|wars-and-campaigns)\//.test(href);
     if (!label && !isMap) return;
     var m = href.match(/playbacks\/([^\/?#]+)/);
     track("Link click", { link: label || (m ? m[1] : href.slice(0, 80)), to: m ? "map:" + m[1] : (/^https?:/.test(href) ? "external" : "page"), page: pageName() });

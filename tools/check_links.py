@@ -45,6 +45,7 @@ class Catalog:
         self.pages = {p["id"]: p for p in doc["pages"]}
         self.chapters = {c["id"]: c for c in doc["chapters"]}
         self.courses = {c["id"]: c for c in doc["courses"]}
+        self.course_at = {c["path"]: c["id"] for c in doc["courses"]}   # a course page's address, e.g. for-students/american-revolution/
 
     # Each of these records a failure if need be, and returns the ids of the pages the link leads to.
     def page(self, pid, file, entry):
@@ -75,14 +76,19 @@ class Catalog:
         return final
 
     def address(self, address, file, entry):
-        """An address inside the maps site, such as playbacks/ypres/ or courses/punic-wars/#chapter-punic-1."""
+        """An address inside the maps site, such as playbacks/ypres/ or wars-and-campaigns/punic-wars/#chapter-punic-1."""
         u = urlsplit(address)
-        m = re.fullmatch(r"(playbacks|chapters|courses)/([^/]+)/", u.path)
+        if u.path in self.course_at:
+            folder, name = "courses", self.course_at[u.path]
+            m = True
+        else:
+            m = re.fullmatch(r"(playbacks|chapters)/([^/]+)/", u.path)
         if not m or u.scheme or u.netloc:
             fail(file, entry, '"%s" is not the address of a map, course or chapter (it should look like playbacks/ypres/, '
                  "with the closing /)" % address)
             return []
-        folder, name = m.groups()
+        if m is not True:
+            folder, name = m.groups()
         if folder == "chapters":
             return self.group("chapter", name, file, entry)
         if folder == "courses":

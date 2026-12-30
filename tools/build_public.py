@@ -27,7 +27,8 @@ PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".avif")
 MARKS = ".marks.json"   # the fine marks of a reconstructed map, fetched close up
 # Old addresses that moved (maps repository, tools/build.py, MOVED): a short page at each sends the reader on, so a link already shared still
 # works; and the chapter file under its old name, for a map opened with the old ?chapter= in its address.
-MOVED_FILES = ["courses/hist-340/index.html", "chapters/hist-340-greene/index.html", "chapters/hist-340-greene.json"]
+MOVED_FILES = ["courses/hist-340/index.html", "courses/us-military-history/index.html", "courses/punic-wars/index.html",
+               "courses/punic-wars/names.html", "chapters/hist-340-greene/index.html", "chapters/hist-340-greene.json"]
 
 # The website's links to the draft maps on GitHub Pages become links to maps/ in the public copy.
 DRAFT_MAPS = "https://mgm9000.github.io/WarMapper/"
@@ -161,9 +162,9 @@ def copy_maps(folder, maps):
         # a chapter may put another map's ground under one of its pages: that page then reads the other map's battle file
         regional |= {e["regional"]["page"] for e in chapter.get("playbacks", []) if e.get("regional")}
     for course in catalog["courses"]:
-        take("courses/%s/index.html" % course["id"])
-        take("courses/%s/names.html" % course["id"], needed=False)
-        take("courses/%s/names.csv" % course["id"], needed=False)
+        take(course["path"] + "index.html")   # e.g. for-students/american-revolution/
+        take(course["path"] + "names.html", needed=False)
+        take(course["path"] + "names.csv", needed=False)
     for rel in MOVED_FILES:
         take(rel, needed=False)
 
