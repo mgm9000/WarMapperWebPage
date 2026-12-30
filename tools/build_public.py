@@ -25,6 +25,9 @@ MAP_FILES = ["LICENSE", "NOTICE.md", "app/core.css", "app/core.js", "app/player.
 MAP_GLOBS = ["app/vendor/**/*"]
 PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".avif")
 MARKS = ".marks.json"   # the fine marks of a reconstructed map, fetched close up
+# Old addresses that moved (maps repository, tools/build.py, MOVED): a short page at each sends the reader on, so a link already shared still
+# works; and the chapter file under its old name, for a map opened with the old ?chapter= in its address.
+MOVED_FILES = ["courses/hist-340/index.html", "chapters/hist-340-greene/index.html", "chapters/hist-340-greene.json"]
 
 # The website's links to the draft maps on GitHub Pages become links to maps/ in the public copy.
 DRAFT_MAPS = "https://mgm9000.github.io/WarMapper/"
@@ -161,6 +164,8 @@ def copy_maps(folder, maps):
         take("courses/%s/index.html" % course["id"])
         take("courses/%s/names.html" % course["id"], needed=False)
         take("courses/%s/names.csv" % course["id"], needed=False)
+    for rel in MOVED_FILES:
+        take(rel, needed=False)
 
     ids = {p["id"] for p in pages}
     if regional - ids:
