@@ -9,11 +9,12 @@
     "id": "PHW",
     "name": "Philippine War"
    },
-   "campaign": {
-    "id": "PHW-LUZ99",
-    "name": "Luzon campaign of 1899 (central and northern Luzon)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PHW-LUZ99",
+     "name": "Luzon campaign of 1899"
+    }
+   ],
    "chapter": null,
    "kind": "battle",
    "dates": {
@@ -31,11 +32,12 @@
     "id": "PHW",
     "name": "Philippine War"
    },
-   "campaign": {
-    "id": "PHW-LUZ99",
-    "name": "Luzon campaign of 1899 (central and northern Luzon)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PHW-LUZ99",
+     "name": "Luzon campaign of 1899"
+    }
+   ],
    "chapter": null,
    "kind": "operation",
    "dates": {
@@ -53,11 +55,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1",
-    "name": "The First Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-SICILY",
+     "name": "The war for Sicily, 264 to 241 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -81,11 +84,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1",
-    "name": "The First Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-AFRICA",
+     "name": "The Roman invasion of Africa, 256 to 255 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -109,11 +113,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1",
-    "name": "The First Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-SICILY",
+     "name": "The war for Sicily, 264 to 241 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -137,11 +142,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1-A",
-    "name": "First Punic War, 1a: Sicily, 264 to 260 BCE (the orientation)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-SICILY",
+     "name": "The war for Sicily, 264 to 241 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -165,11 +171,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1-C",
-    "name": "First Punic War, 1c: the fleets, 260 to 256 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-SICILY",
+     "name": "The war for Sicily, 264 to 241 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -193,11 +200,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1-E",
-    "name": "First Punic War, 1e: Africa and Sicily, 256 to 250 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-AFRICA",
+     "name": "The Roman invasion of Africa, 256 to 255 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -221,11 +229,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN1-F",
-    "name": "First Punic War, 1f: Lilybaeum and the last years, 250 to 241 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN1-SICILY",
+     "name": "The war for Sicily, 264 to 241 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-1",
     "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
@@ -249,11 +258,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2",
-    "name": "The Second Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -277,11 +287,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2",
-    "name": "The Second Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -305,11 +316,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2",
-    "name": "The Second Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-HASDRUBAL",
+     "name": "Hasdrubal's march to Italy, 207 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -333,11 +345,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2",
-    "name": "The Second Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-SCIPIO-AFRICA",
+     "name": "Scipio's invasion of Africa"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -361,11 +374,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-A",
-    "name": "Second Punic War, 2a: Hannibal's march, 221 to 218 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -389,11 +403,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN3",
-    "name": "The Third Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN3-CARTHAGE",
+     "name": "The campaign against Carthage, 149 to 146 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-3",
     "title": "Chapter 3: the Third Punic War, 149 to 146 BCE",
@@ -417,11 +432,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN3-A",
-    "name": "Third Punic War, 3a: the consuls' war, 149 to 147 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN3-CARTHAGE",
+     "name": "The campaign against Carthage, 149 to 146 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-3",
     "title": "Chapter 3: the Third Punic War, 149 to 146 BCE",
@@ -445,11 +461,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2",
-    "name": "The Second Punic War"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -473,11 +490,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-C2",
-    "name": "Second Punic War, 2c-2: Italy, 217 to 216 BCE: Fabius, the Falernian plain and the road to Cannae"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -501,11 +519,20 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-E",
-    "name": "Second Punic War, 2e: The long war, 216 to 211 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    },
+    {
+     "id": "PUN2-SICILY",
+     "name": "The war in Sicily, 214 to 210 BCE"
+    },
+    {
+     "id": "PUN2-SPAIN",
+     "name": "The Roman campaign in Spain"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -529,11 +556,20 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-F",
-    "name": "Second Punic War, 2f: Spain and Italy, 211 to 207 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-SPAIN",
+     "name": "The Roman campaign in Spain"
+    },
+    {
+     "id": "PUN2-ITALY",
+     "name": "Hannibal's invasion of Italy, 218 to 203 BCE"
+    },
+    {
+     "id": "PUN2-HASDRUBAL",
+     "name": "Hasdrubal's march to Italy, 207 BCE"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -557,11 +593,16 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-H",
-    "name": "Second Punic War, 2h: Spain and Africa, 206 to 202 BCE"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-SPAIN",
+     "name": "The Roman campaign in Spain"
+    },
+    {
+     "id": "PUN2-SCIPIO-AFRICA",
+     "name": "Scipio's invasion of Africa"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -585,11 +626,12 @@
     "id": "PUN",
     "name": "Punic Wars"
    },
-   "campaign": {
-    "id": "PUN2-C3",
-    "name": "Second Punic War, 2c-3: Spain, 217 BCE: the Ebro and the road to Saguntum"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "PUN2-SPAIN",
+     "name": "The Roman campaign in Spain"
+    }
+   ],
    "chapter": {
     "id": "punic-2",
     "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
@@ -613,12 +655,11 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": null,
-   "part_of": "Battle of Trenton",
+   "campaigns": [],
    "chapter": {
     "id": "trenton-campaign",
-    "title": "The Trenton campaign, 1776 to 1777",
-    "course": "hist-340",
+    "title": "Battle of Trenton",
+    "course": "us-military-history",
     "position": 2,
     "of": 3
    },
@@ -638,15 +679,16 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-SOU",
-    "name": "Greene's campaign in the Carolinas, 1780-81 (Cowpens to Guilford Courthouse)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ARW-GREENE",
+     "name": "Greene's southern campaign, 1780 to 1781"
+    }
+   ],
    "chapter": {
-    "id": "hist-340-greene",
+    "id": "greene-southern-campaign",
     "title": "Greene's southern campaign, 1780 to 1781",
-    "course": "hist-340",
+    "course": "us-military-history",
     "position": 2,
     "of": 5
    },
@@ -666,11 +708,7 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-SC",
-    "name": "South Carolina, 1775 to the Battle of Cowpens January 1781 (HIST 340 chapter)"
-   },
-   "part_of": null,
+   "campaigns": [],
    "chapter": null,
    "kind": "orientation",
    "dates": {
@@ -682,7 +720,7 @@
    "path": "playbacks/sc-orientation/",
    "retired": {
     "on": "2026-12-20",
-    "to": "../greene-lead-up-1780/?chapter=hist-340-greene#vw=1",
+    "to": "../greene-lead-up-1780/?chapter=greene-southern-campaign#vw=1",
     "to_name": "the lead-up to Greene’s campaign, View 1"
    }
   },
@@ -693,15 +731,16 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-SOU",
-    "name": "Greene's campaign in the Carolinas, 1780-81 (Cowpens to Guilford Courthouse)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ARW-GREENE",
+     "name": "Greene's southern campaign, 1780 to 1781"
+    }
+   ],
    "chapter": {
-    "id": "hist-340-greene",
+    "id": "greene-southern-campaign",
     "title": "Greene's southern campaign, 1780 to 1781",
-    "course": "hist-340",
+    "course": "us-military-history",
     "position": 4,
     "of": 5
    },
@@ -721,15 +760,16 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-SOU",
-    "name": "Greene's campaign in the Carolinas, 1780-81 (Cowpens to Guilford Courthouse)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ARW-GREENE",
+     "name": "Greene's southern campaign, 1780 to 1781"
+    }
+   ],
    "chapter": {
-    "id": "hist-340-greene",
+    "id": "greene-southern-campaign",
     "title": "Greene's southern campaign, 1780 to 1781",
-    "course": "hist-340",
+    "course": "us-military-history",
     "position": 3,
     "of": 5
    },
@@ -749,11 +789,7 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-GR0",
-    "name": "Greene takes command of the Southern Department, 22 October to 19 December 1780 (HIST 340 Greene preview)"
-   },
-   "part_of": null,
+   "campaigns": [],
    "chapter": null,
    "kind": "orientation",
    "dates": {
@@ -765,7 +801,7 @@
    "path": "playbacks/greene-operational-brief/",
    "retired": {
     "on": "2026-12-23",
-    "to": "../greene-lead-up-1780/?chapter=hist-340-greene#vw=1",
+    "to": "../greene-lead-up-1780/?chapter=greene-southern-campaign#vw=1",
     "to_name": "the lead-up to Greene’s campaign, View 1"
    }
   },
@@ -776,15 +812,16 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-GR1",
-    "name": "Greene in South Carolina, 29 March to 9 September 1781 (HIST 340 Greene preview)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ARW-GREENE",
+     "name": "Greene's southern campaign, 1780 to 1781"
+    }
+   ],
    "chapter": {
-    "id": "hist-340-greene",
+    "id": "greene-southern-campaign",
     "title": "Greene's southern campaign, 1780 to 1781",
-    "course": "hist-340",
+    "course": "us-military-history",
     "position": 5,
     "of": 5
    },
@@ -804,15 +841,16 @@
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": {
-    "id": "ARW-GL",
-    "name": "Why Greene is sent south: the war to 31 December 1780 (HIST 340 Greene lead-up)"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ARW-GREENE",
+     "name": "Greene's southern campaign, 1780 to 1781"
+    }
+   ],
    "chapter": {
-    "id": "hist-340-greene",
+    "id": "greene-southern-campaign",
     "title": "Greene's southern campaign, 1780 to 1781",
-    "course": "hist-340",
+    "course": "us-military-history",
     "position": 1,
     "of": 5
    },
@@ -827,17 +865,16 @@
   },
   {
    "id": "trenton-lead-up-1776",
-   "title": "The Trenton campaign, 1776 to 1777",
+   "title": "Battle of Trenton",
    "war": {
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": null,
-   "part_of": "Battle of Trenton",
+   "campaigns": [],
    "chapter": {
     "id": "trenton-campaign",
-    "title": "The Trenton campaign, 1776 to 1777",
-    "course": "hist-340",
+    "title": "Battle of Trenton",
+    "course": "us-military-history",
     "position": 1,
     "of": 3
    },
@@ -852,17 +889,16 @@
   },
   {
    "id": "trenton-aftermath-1777",
-   "title": "The Trenton campaign, 1776 to 1777",
+   "title": "Battle of Trenton",
    "war": {
     "id": "ARW",
     "name": "American Revolutionary War"
    },
-   "campaign": null,
-   "part_of": "Battle of Trenton",
+   "campaigns": [],
    "chapter": {
     "id": "trenton-campaign",
-    "title": "The Trenton campaign, 1776 to 1777",
-    "course": "hist-340",
+    "title": "Battle of Trenton",
+    "course": "us-military-history",
     "position": 3,
     "of": 3
    },
@@ -882,11 +918,12 @@
     "id": "ACW",
     "name": "American Civil War"
    },
-   "campaign": {
-    "id": "ACW-GETT",
-    "name": "Gettysburg campaign"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "ACW-GETT",
+     "name": "Gettysburg campaign"
+    }
+   ],
    "chapter": null,
    "kind": "battle",
    "dates": {
@@ -904,11 +941,12 @@
     "id": "WW1",
     "name": "First World War"
    },
-   "campaign": {
-    "id": "WW1-FL14",
-    "name": "Flanders, October to November 1914 (the end of the \"Race to the Sea\")"
-   },
-   "part_of": null,
+   "campaigns": [
+    {
+     "id": "WW1-FL14",
+     "name": "Flanders, October to November 1914"
+    }
+   ],
    "chapter": null,
    "kind": "operation",
    "dates": {
@@ -922,10 +960,10 @@
  ],
  "chapters": [
   {
-   "id": "hist-340-greene",
+   "id": "greene-southern-campaign",
    "title": "Greene's southern campaign, 1780 to 1781",
-   "course": "hist-340",
-   "path": "chapters/hist-340-greene/",
+   "course": "us-military-history",
+   "path": "chapters/greene-southern-campaign/",
    "pages": [
     "greene-lead-up-1780",
     "cowpens",
@@ -936,8 +974,8 @@
   },
   {
    "id": "trenton-campaign",
-   "title": "The Trenton campaign, 1776 to 1777",
-   "course": "hist-340",
+   "title": "Battle of Trenton",
+   "course": "us-military-history",
    "path": "chapters/trenton-campaign/",
    "pages": [
     "trenton-lead-up-1776",
@@ -992,25 +1030,6 @@
  ],
  "courses": [
   {
-   "id": "hist-340",
-   "title": "U.S. Military History – HIST 340",
-   "path": "courses/hist-340/",
-   "chapters": [
-    "trenton-campaign",
-    "hist-340-greene"
-   ],
-   "pages": [
-    "trenton-lead-up-1776",
-    "trenton",
-    "trenton-aftermath-1777",
-    "greene-lead-up-1780",
-    "cowpens",
-    "greene-carolina-campaign",
-    "guilford-courthouse",
-    "greene-sc-1781"
-   ]
-  },
-  {
    "id": "punic-wars",
    "title": "The Punic Wars, 264 to 146 BCE",
    "path": "courses/punic-wars/",
@@ -1040,6 +1059,25 @@
     "zama",
     "pw3-war-declared",
     "carthage-siege"
+   ]
+  },
+  {
+   "id": "us-military-history",
+   "title": "U.S. Military History",
+   "path": "courses/us-military-history/",
+   "chapters": [
+    "trenton-campaign",
+    "greene-southern-campaign"
+   ],
+   "pages": [
+    "trenton-lead-up-1776",
+    "trenton",
+    "trenton-aftermath-1777",
+    "greene-lead-up-1780",
+    "cowpens",
+    "greene-carolina-campaign",
+    "guilford-courthouse",
+    "greene-sc-1781"
    ]
   }
  ]
