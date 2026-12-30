@@ -987,7 +987,7 @@
    "id": "punic-1",
    "title": "Chapter 1: the First Punic War, 264 to 241 BCE",
    "course": "punic-wars",
-   "path": "courses/punic-wars/#chapter-punic-1",
+   "path": "wars-and-campaigns/punic-wars/#chapter-punic-1",
    "pages": [
     "pw1-sicily",
     "mylae",
@@ -1002,7 +1002,7 @@
    "id": "punic-2",
    "title": "Chapter 2: the Second Punic War, 218 to 201 BCE",
    "course": "punic-wars",
-   "path": "courses/punic-wars/#chapter-punic-2",
+   "path": "wars-and-campaigns/punic-wars/#chapter-punic-2",
    "pages": [
     "pw2-hannibal-march",
     "trebia",
@@ -1021,7 +1021,7 @@
    "id": "punic-3",
    "title": "Chapter 3: the Third Punic War, 149 to 146 BCE",
    "course": "punic-wars",
-   "path": "courses/punic-wars/#chapter-punic-3",
+   "path": "wars-and-campaigns/punic-wars/#chapter-punic-3",
    "pages": [
     "pw3-war-declared",
     "carthage-siege"
@@ -1032,7 +1032,7 @@
   {
    "id": "punic-wars",
    "title": "The Punic Wars, 264 to 146 BCE",
-   "path": "courses/punic-wars/",
+   "path": "wars-and-campaigns/punic-wars/",
    "chapters": [
     "punic-1",
     "punic-2",
@@ -1064,7 +1064,7 @@
   {
    "id": "us-military-history",
    "title": "U.S. Military History",
-   "path": "courses/us-military-history/",
+   "path": "for-students/american-revolution/",
    "chapters": [
     "trenton-campaign",
     "greene-southern-campaign"

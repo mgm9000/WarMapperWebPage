@@ -67,6 +67,7 @@
      "maps": [
       {
        "course": "punic-wars",
+       "path": "wars-and-campaigns/punic-wars/",
        "title": "Open the Punic Wars map packet",
        "when": "264–146 BCE",
        "blurb": "Twenty maps in three chapters.",

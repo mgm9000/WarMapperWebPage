@@ -57,7 +57,7 @@ def shown(rel):
         return "The map player (shared by every map)"
     if rel.startswith("maps/assets/relief/"):
         return "Terrain pictures"
-    if rel.startswith("maps/courses/"):
+    if rel.startswith(("maps/for-students/", "maps/wars-and-campaigns/", "maps/courses/")):
         return "Course page: " + rel.split("/")[2]
     if rel.startswith("maps/chapters/"):
         return "Chapter: " + rel.split("/")[2].replace(".json", "")
