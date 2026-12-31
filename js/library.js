@@ -65,7 +65,7 @@
           var a = el("a", "card" + (m.start ? " start" : "")); a.href = mapHref(d, m, w);
           a.setAttribute("data-track", "map:" + (m.id || m.course));
           if (m.img) { var im = el("img"); im.src = m.img; im.alt = ""; im.loading = "lazy"; a.append(im); }
-          else if (g.maps.length > 1 && !g.maps[0].course) a.append(el("span", "n", String(i + 1)));
+          else if (!m.start && g.maps.length > 1 && !g.maps[0].course) a.append(el("span", "n", String(i + 1)));
           var box = el("div"); var t = el("div", "t", m.title);
           if (m.badge) t.append(el("span", "badge", m.badge));
           box.append(t, el("div", "d", m.when));
@@ -74,7 +74,6 @@
           host.append(a);
         });
       });
-      host.append(el("p", "note", "Maps open on their own pages."));
     }).catch(function () { host.append(el("p", null, "The maps could not be loaded. Please try again.")); });
   }
   window.WMLibrary = { tiles: tiles, warPage: warPage };

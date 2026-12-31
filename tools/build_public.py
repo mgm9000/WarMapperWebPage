@@ -8,7 +8,7 @@ Only what is named below is copied (an allow-list), and only maps whose status i
 It changes neither repository. It stops, and says why, if a course or chapter holds a map that is not final, if a link
 to GitHub Pages is left in the copy, or if a page asks for a file that is not in the copy."""
 import argparse, glob, hashlib, html, json, os, re, shutil, subprocess, sys
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,6 +33,10 @@ MOVED_FILES = ["courses/hist-340/index.html", "courses/us-military-history/index
 # The website's links to the draft maps on GitHub Pages become links to maps/ in the public copy.
 DRAFT_MAPS = "https://mgm9000.github.io/WarMapper/"
 PUBLIC_MAPS = "/maps/"
+# "Return to Campaign" on a map leads to a war's page on this website, by its full address, so that it works from the draft site too. In the
+# public copy it is an address on the same site, so the preview copy stays in the preview.
+LIVE_WAR = 'href="https://www.war-mapper.com/war.html?'
+PUBLIC_WAR = 'href="/war.html?'
 TEXT = (".html", ".js", ".json", ".css", ".csv", ".svg", ".md", ".txt", "")
 # Every page on the draft site carries a "Draft" ribbon and a noindex tag, each between these two marks (maps repository,
 # tools/draft_mark.py). The public copy has neither: they are cut out, and publishing stops if a mark is left anywhere.
@@ -191,10 +195,11 @@ def copy_maps(folder, maps):
 
 
 def strip_draft(path):
-    """Cut the draft site's ribbon and noindex tag out of a copied page, leaving every other byte as it was."""
+    """Cut the draft site's ribbon and noindex tag out of a copied page, and make its way back to a war's page an address on this site
+    (LIVE_WAR). Every other byte stays as it was."""
     with open(path, encoding="utf-8", newline="") as f:
         text = f.read()
-    public = DRAFT_BLOCK.sub("", text)
+    public = DRAFT_BLOCK.sub("", text).replace(LIVE_WAR, PUBLIC_WAR)
     if public != text:
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(public)
@@ -260,6 +265,15 @@ def check(folder):
             if isinstance(card.get(key), str):
                 there("index.html", card[key])
     wars = load(folder.path("data/wars-campaigns.json"))
+    known = {w["id"] for w in wars["wars"]}
+    for rel in sorted(folder.files):
+        if rel.startswith("maps/playbacks/") and rel.endswith("/index.html"):
+            home = re.search(r'<a class="home" href="([^"]*)"', read(folder.path(rel)))
+            u = urlsplit(html.unescape(home.group(1))) if home else None
+            if not u:
+                problems.append("%s has no way back to its campaign" % rel)
+            elif u.path == "/war.html" and parse_qs(u.query).get("id", [""])[0] not in known:
+                problems.append("%s leads back to a war the website does not have: %s" % (rel, u.query))
     for war in wars["wars"]:
         for thing in [war] + [m for g in war.get("groups", []) for m in g.get("maps", [])]:
             for key in ("img", "image", "picture"):

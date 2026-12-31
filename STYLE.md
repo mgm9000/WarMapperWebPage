@@ -15,7 +15,10 @@ Read this before changing any page. Keep it short. When Morgan gives design feed
 | "Search a WarMap" stays off the menu until there are enough maps to search; add it back then. | Menu | 28 Dec 2026 |
 | The Trenton card has no picture and looks like the Greene card. | For Students, American Revolution | 28 Dec 2026 |
 | The home map's region box carries no "Draft, unreviewed" note. The "About the map" box does not repeat that early borders are approximate. | Home page | 29 Dec 2026 |
-| Cards on the Wars and Campaigns pages keep their pictures for now. | Wars and Campaigns | 29 Dec 2026 |
+| Cards on a war's own page have no picture and look like the Greene card. The tiles on the Wars and Campaigns page keep theirs. (Replaces the rule of 29 Dec.) | A war's page | 31 Dec 2026 |
+| No line on a war's page says "Maps open on their own pages", and no card says "Data pilot". | A war's page, home map cards | 31 Dec 2026 |
+| Every map is dark, like the website, whatever the reader's device is set to. | All maps, every war | 31 Dec 2026 |
+| A map's top-left link reads "Return to Campaign" and goes one level up: the war's page, or the Punic Wars chapter. | All maps, every war | 31 Dec 2026 |
 
 ## Defaults (Claude's, unconfirmed)
 - **Reading column:** about 800 px wide, which makes side margins larger than 2 inches on screens wider than about 1,200 px. Lines above about 80 characters are hard to read.
