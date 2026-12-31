@@ -117,7 +117,7 @@
        "title": "First Ypres",
        "when": "18 October–22 November 1914",
        "blurb": "The fight for the Ypres salient, corps and divisions by the day.",
-       "img": "assets/ypres.jpg"
+       "start": true
       }
      ]
     }
@@ -139,17 +139,15 @@
        "id": "manila",
        "title": "Manila",
        "when": "4–5 February 1899",
-       "blurb": "The first battle of the war. Data pilot.",
-       "img": "assets/manila.jpg",
-       "badge": "Pilot"
+       "blurb": "The first battle of the war.",
+       "start": true
       },
       {
        "id": "luzon1899",
        "title": "Luzon, 1899",
        "when": "4 February–15 December 1899",
-       "blurb": "The war in central and northern Luzon. Data pilot.",
-       "img": "assets/luzon1899.jpg",
-       "badge": "Pilot"
+       "blurb": "The war in central and northern Luzon.",
+       "start": true
       }
      ]
     }
