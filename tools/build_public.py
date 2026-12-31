@@ -35,7 +35,7 @@ DRAFT_MAPS = "https://mgm9000.github.io/WarMapper/"
 PUBLIC_MAPS = "/maps/"
 # "Return to Campaign" on a map leads to a war's page on this website, by its full address, so that it works from the draft site too. In the
 # public copy it is an address on the same site, so the preview copy stays in the preview.
-LIVE_WAR = 'href="https://www.war-mapper.com/war.html?'
+LIVE_WAR = 'href="https://www.war-mapper.com/war?'
 PUBLIC_WAR = 'href="/war.html?'
 TEXT = (".html", ".js", ".json", ".css", ".csv", ".svg", ".md", ".txt", "")
 # Every page on the draft site carries a "Draft" ribbon and a noindex tag, each between these two marks (maps repository,
