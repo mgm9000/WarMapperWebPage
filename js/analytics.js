@@ -8,18 +8,24 @@
    The same file is used by the website (js/analytics.js) and by the map player (app/analytics.js in the WarMapper repo).
    Keep the two copies identical; only CONFIG below ever needs editing.
 
-   TURNING IT ON (one time): create the site in the analytics service and put its name in CONFIG below.
-     Plausible: sign up at plausible.io, "Add a site", domain www.war-mapper.com. Nothing else to change.
-     Umami: set provider to "umami", websiteId to the id Umami shows, and endpoint to your Umami address + /api/send.
-   Until then every event is dropped silently, and nothing is stored anywhere.
+   WHERE IT GOES: PostHog (US), without cookies. PostHog's own script is not loaded: this file sends the events itself.
+     ONE SETTING IN POSTHOG MUST BE ON: Settings > Project > Web analytics > "Enable cookieless tracking", then Save.
+     While it is off PostHog throws every one of these events away (they still flash past in its "Live events").
+     The project token below is meant to be public: it can only add events, not read them. Never put a personal key
+     (it starts with phx_) in this file.
+     To change service, set provider to "plausible" (site www.war-mapper.com at plausible.io) or to "umami" (with its
+     website id, and your Umami address + /api/send), or to "none".
 
-   Privacy: no cookies and no local identifier. The service counts a "visit" from a daily-rotating hash, so it
-   cannot follow a person from one day to the next. Do Not Track is honoured. Your own visits can be left out:
-   open any page once with ?wm_notrack=1 (and ?wm_notrack=0 to turn it back on). */
+   Privacy: no cookies and no identifier stored in the browser. PostHog counts a visitor from a hash that changes every
+   day, so it cannot follow a person from one day to the next, and it does not keep the address or browser string used to
+   make it. Do Not Track is honoured. Your own visits can be left out: open any page once with ?wm_notrack=1 (and
+   ?wm_notrack=0 to turn it back on). That choice is the only thing this file ever stores. */
 (function () {
   "use strict";
   var CONFIG = {
-    provider: "plausible",                       /* "plausible" | "umami" | "none" */
+    provider: "posthog",                         /* "posthog" | "plausible" | "umami" | "none" */
+    posthogToken: "phc_BzARWNphmknKMco2YMwUDwB3fzXVehp9rpYVWJFxvZum",   /* public project token */
+    posthogEndpoint: "https://us.i.posthog.com/i/v0/e/",                /* US account */
     plausibleDomain: "www.war-mapper.com",       /* the site name registered in Plausible (the production address) */
     plausibleEndpoint: "https://plausible.io/api/event",
     umamiWebsiteId: "",
@@ -45,7 +51,9 @@
   var local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(loc.hostname) || loc.protocol === "file:";
   var debug = q.get("wm_debug") === "1";
   var ours = /^(www\.)?war-mapper\.com$/.test(loc.hostname);   /* only the public site is counted: not the GitHub draft, not a preview address */
-  var live = CONFIG.provider !== "none" && !optedOut && !dnt && (ours || (local && CONFIG.sendFromLocal));
+  var ua = nav.userAgent || "";
+  var robot = nav.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse|facebookexternalhit/i.test(ua.replace(/cubot/ig, ""));   /* PostHog does not filter robots out of cookieless events, so it is done here */
+  var live = CONFIG.provider !== "none" && !optedOut && !dnt && !robot && (ours || (local && CONFIG.sendFromLocal));
   w.WM_ANALYTICS_LOG = w.WM_ANALYTICS_LOG || [];   /* every event is also kept here, so it can be checked in the browser console */
 
   /* ---------- what page and what map is this? ---------- */
@@ -77,14 +85,51 @@
     return "direct";
   }
 
+  /* ---------- what PostHog needs on every event ---------- */
+  function device() {
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1)) return "Tablet";   /* an iPad calls itself a Mac */
+    return /Mobi|iPhone|iPod|Android/i.test(ua) ? "Mobile" : "Desktop";
+  }
+  function browser() {
+    return /Edg(e|A|iOS)?\//.test(ua) ? "Microsoft Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet" :
+      /FxiOS/.test(ua) ? "Firefox iOS" : /Firefox\//.test(ua) ? "Firefox" : /CriOS/.test(ua) ? "Chrome iOS" : /Chrome\//.test(ua) ? "Chrome" :
+      /Safari\//.test(ua) ? (/Mobile/.test(ua) ? "Mobile Safari" : "Safari") : "Other";
+  }
+  function system() {
+    return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" :
+      /Mac OS X|Macintosh/.test(ua) ? "Mac OS X" : /CrOS/.test(ua) ? "Chrome OS" : /Linux/.test(ua) ? "Linux" : "Other";
+  }
+  function posthogBody(name, rec) {
+    var u = new URL(rec.url), ref = "$direct", refHost = "$direct", zone, p = {};
+    try { if (d.referrer) { var r = new URL(d.referrer); ref = r.origin + r.pathname; refHost = r.host; } } catch (e) {}   /* no query words from the page before */
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    for (var k in rec.props) p[k] = rec.props[k];
+    p.$cookieless_mode = true;                                   /* count by PostHog's daily hash ... */
+    p.$raw_user_agent = ua;                                      /* ... which is made from this, the host and the address, and then PostHog deletes this */
+    p.$host = loc.host;
+    p.$process_person_profile = false;                           /* no profile of any person */
+    p.$current_url = rec.url; p.$pathname = u.pathname;
+    p.$referrer = ref; p.$referring_domain = refHost;
+    p.$device_type = device(); p.$browser = browser(); p.$os = system();
+    p.$screen_width = w.screen.width; p.$screen_height = w.screen.height;
+    p.$viewport_width = w.innerWidth; p.$viewport_height = w.innerHeight;
+    if (zone) p.$timezone = zone;
+    if (name === "pageview") p.title = d.title;
+    /* no timestamp: PostHog uses the time of arrival, so a reader's wrong clock cannot lose the event */
+    return { api_key: CONFIG.posthogToken, event: name === "pageview" ? "$pageview" : name, distinct_id: "$posthog_cookieless", properties: p };
+  }
+
   /* ---------- sending ---------- */
   function send(name, props) {
     var rec = { name: name, props: props || {}, url: cleanUrl(), t: Date.now() };
     w.WM_ANALYTICS_LOG.push(rec);
-    if (debug) try { console.log("[wm-analytics]", name, rec.props, live ? "(sent)" : "(not sent: " + (optedOut ? "opted out" : dnt ? "Do Not Track" : local ? "local page" : !ours ? "not war-mapper.com" : "provider off") + ")"); } catch (e) {}
+    if (debug) try { console.log("[wm-analytics]", name, rec.props, live ? "(sent)" : "(not sent: " + (optedOut ? "opted out" : dnt ? "Do Not Track" : robot ? "robot" : local ? "local page" : !ours ? "not war-mapper.com" : "provider off") + ")"); } catch (e) {}
     if (!live) return;
     var url, body;
-    if (CONFIG.provider === "plausible") {
+    if (CONFIG.provider === "posthog" && CONFIG.posthogToken) {
+      url = CONFIG.posthogEndpoint;
+      body = posthogBody(name, rec);
+    } else if (CONFIG.provider === "plausible") {
       url = CONFIG.plausibleEndpoint;
       body = { name: name, url: rec.url, domain: CONFIG.plausibleDomain, referrer: d.referrer || null, props: rec.props, w: w.innerWidth };
     } else if (CONFIG.provider === "umami" && CONFIG.umamiEndpoint && CONFIG.umamiWebsiteId) {
