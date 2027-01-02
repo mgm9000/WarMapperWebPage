@@ -42,6 +42,8 @@ TEXT = (".html", ".js", ".json", ".css", ".csv", ".svg", ".md", ".txt", "")
 # tools/draft_mark.py). The public copy has neither: they are cut out, and publishing stops if a mark is left anywhere.
 DRAFT_MARK = "wm-draft"
 DRAFT_BLOCK = re.compile(r"<!--wm-draft-->.*?<!--/wm-draft-->", re.S)
+FORWARDS = re.compile(r"""http-equiv=["']?refresh""", re.I)
+ANALYTICS = '<script src="/maps/app/analytics.js" async></script>'
 LIMIT_BYTES, LIMIT_FILES = 25 * 1024 * 1024, 20000   # what Cloudflare Pages accepts
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -205,6 +207,22 @@ def strip_draft(path):
             f.write(public)
 
 
+def count_visits(folder):
+    """The lists of maps and the chapters' start pages (under maps/) have no script that loads analytics, so their visits would not be counted.
+    Give each the one line that does. A page that only forwards to another address is left alone, or one visit would count twice."""
+    for rel in sorted(folder.files):
+        if not (rel.startswith("maps/") and rel.endswith(".html")):
+            continue
+        with open(folder.path(rel), encoding="utf-8", newline="") as f:
+            text = f.read()
+        if "player.js" in text or "analytics.js" in text or FORWARDS.search(text):
+            continue
+        if text.count("</head>") != 1:
+            raise Stop("%s has no single </head>, so analytics cannot be added to it" % rel)
+        with open(folder.path(rel), "w", encoding="utf-8", newline="") as f:
+            f.write(text.replace("</head>", ANALYTICS + "</head>"))
+
+
 def copy_site(folder, site):
     for rel in SITE_FILES:
         folder.copy(site, rel)
@@ -307,6 +325,7 @@ def build(site, maps, out):
     folder = Folder(out)
     copy_site(folder, site)
     pages, left_out = copy_maps(folder, maps)
+    count_visits(folder)
     folder.write("404.html", NOT_FOUND)
     folder.write("_redirects", REDIRECTS)
     folder.write("maps/index.html", FORWARD_HOME)

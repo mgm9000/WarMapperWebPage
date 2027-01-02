@@ -129,11 +129,13 @@ The button needs one secret, `CLOUDFLARE_API_TOKEN` (GitHub: Settings, Secrets a
 
 Accounts, login, subscriptions and pricing; the content of the four menu pages; "Search a WarMap".
 
-## Analytics (added 19 Dec 2026)
+## Analytics (added 19 Dec 2026; sent to PostHog since January 2027)
 
-`js/analytics.js` (loaded by `js/shell.js` on every page) records: a page view for every page, "Map opened" (which map, and from where), "Map time" (seconds a map was on screen, and how many of those had activity, sent when the tab is hidden or closed), "Link click" (tile and map links) and "Book step" on the unlisted book test page. No cookies, no personal data, no third-party script; Do Not Track is honoured. Only visits to war-mapper.com are counted, not the GitHub drafts or preview addresses. The map player in the WarMapper repo carries an identical copy (`app/analytics.js`) so that time on a map is measured on the map's own page. **Keep the two copies identical.**
+`js/analytics.js` (loaded by `js/shell.js` on every page) records: a page view for every page, "Map opened" (which map, and from where), "Map time" (seconds a map was on screen, and how many of those had activity, sent when the tab is hidden or closed), "Page time" (the same for a page that is not a map), "Link click" (tile and map links) and "Book step" on the unlisted book test page. No cookies, no profiles of people, no third-party script; Do Not Track is honoured, and robots are left out. Only visits to war-mapper.com are counted, not the GitHub drafts or preview addresses. The map player in the WarMapper repo carries an identical copy (`app/analytics.js`) so that time on a map is measured on the map's own page. **Keep the two copies identical.** The lists of maps and the chapters' start pages have no script of their own that loads it, so `tools/build_public.py` adds the line when the site is published.
 
-**One thing to do before it records anything:** create the site in the analytics service (Plausible: plausible.io, Add a site, domain `www.war-mapper.com`), or switch `CONFIG.provider` in `js/analytics.js` to `"umami"` and fill in its id and address. Until then events are dropped.
+**Where the numbers are:** PostHog, US account (us.posthog.com). The file sends the events itself, in PostHog's cookieless form: PostHog counts visitors by a hash that changes every day, and deletes the address and browser string it was made from. **One setting has to stay on:** PostHog, Settings, Project, Web analytics, "Enable cookieless tracking". While it is off, PostHog throws every event away. The project token in `CONFIG` is meant to be public. Never put a personal key (`phx_...`) in the file.
+
+**What cookieless counting cannot tell:** whether a visitor today also came yesterday (each day counts afresh), and which country a visitor is in. Readers whose ad blocker stops PostHog are not counted.
 
 Checking it: open any page with `?wm_debug=1` and look in the browser console, or type `WM_ANALYTICS_LOG` there. Leave your own visits out: open any page once with `?wm_notrack=1` (`?wm_notrack=0` turns it back on).
 
